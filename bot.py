@@ -285,5 +285,44 @@ def main() -> None:
     app.run_polling(allowed_updates=Update.ALL_TYPES)
 
 
+# --- PATRONUN NOTLARI ZAMANLAYICISI ---
+
+async def send_morning_notes(app):
+    text = (
+        "📌 *- PATRONUN NOTLARI -*\n\n"
+        "Arkadaşlar Günaydın..! ☀️\n\n"
+        "1- Güncel Araç Stok Listemize göz atalım.\n"
+        "2- Müşteri listelerimizi ve takipteki süreçlerimizi kontrol edelim.\n"
+        "3- Günlük yapılan harcamaları ve giderlerimizi yazmayı unutmayalım.\n"
+        "4- Araçlarımızın temizliğine ve showroom düzenine dikkat edelim.\n"
+        "5- Teknik destek bekleyen müşterilerimize olabildiğince erken dönüş yapalım.\n"
+        "6- Sorunlarımızı öncelikle kendimiz çözmeye çalışalım, çözemezsek yöneticilerimize başvuralım.\n"
+        "7- Kılık, kıyafetimize, kişisel bakımımıza ve kurumsal temsil gücümüze dikkat edelim.\n"
+        "8- Müşteri memnuniyeti için her zaman güler yüzlü ve çözüm odaklı iletişim kuralım.\n"
+        "9- Ofis ve çalışma alanlarımızın tertip ve düzenini koruyalım.\n\n"
+        "Hepimize hayırlı ve bereketli işler dilerim! 💼🚗"
+    )
+    try:
+        await app.bot.send_message(chat_id=GROUP_CHAT_ID, text=text, parse_mode="Markdown")
+    except Exception as e:
+        print(f"Hata oluştu: {e}")
+
+async def send_evening_notes(app):
+    text = (
+        "📌 *- PATRONUN NOTLARI -*\n\n"
+        "Değerli Ekibimiz, Gün Sonu Hatırlatması: 🌙\n\n"
+        "1- Bugünün giderlerini ve kasa hareketlerini yazmayan şirket ve şube yetkililerimiz lütfen gider bilgilerini yazalım.\n"
+        "2- Isıtıcı, çaycı, kettle, kahve makinesi vs. gibi tüm elektrikli cihazlarımızın fişlerini çekelim.\n"
+        "3- Dükkan/ofis sigortalarımızı kapatalım ve ışıkları kontrol edelim.\n"
+        "4- Kapı, pencere, kasa ve güvenlik sistemlerinin kilitli/aktif olduğundan emin olalım.\n"
+        "5- Yarınki randevu, araç teslimat ve müşteri planlamalarımızı gözden geçirelim.\n\n"
+        "Günün tüm emekleri için teşekkür eder, iyi akşamlar dilerim! 🏢🔑"
+    )
+    try:
+        await app.bot.send_message(chat_id=GROUP_CHAT_ID, text=text, parse_mode="Markdown")
+    except Exception as e:
+        print(f"Hata oluştu: {e}")
+
+
 if __name__ == "__main__":
     main()
