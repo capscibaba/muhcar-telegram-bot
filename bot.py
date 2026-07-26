@@ -322,6 +322,28 @@ async def send_evening_notes(app):
         await app.bot.send_message(chat_id=GROUP_CHAT_ID, text=text, parse_mode="Markdown")
     except Exception as e:
         print(f"Hata oluştu: {e}")
+# Zamanlayıcı Tanımlamaları ve Saat Ayarları
+try:
+    tz = ZoneInfo("Europe/Istanbul")
+    scheduler = AsyncIOScheduler(timezone=tz)
+    
+    # Her gün 09:00 Sabah Mesajı
+    scheduler.add_job(
+        send_morning_notes,
+        CronTrigger(hour=9, minute=0, timezone=tz),
+        args=[app]
+    )
+    
+    # Her gün 18:30 Akşam Mesajı
+    scheduler.add_job(
+        send_evening_notes,
+        CronTrigger(hour=18, minute=30, timezone=tz),
+        args=[app]
+    )
+    
+    scheduler.start()
+except Exception as e:
+    print(f"Scheduler hatası: {e}")
 
 
 if __name__ == "__main__":
